@@ -8,6 +8,9 @@ return {
           javascriptreact = { "prettier" },
           typescript = { "prettier" },
           typescriptreact = { "prettier" },
+          python = { "ruff_format" },
+          c = { "clang_format" },
+          cpp = { "clang_format" },
         },
         format_on_save = { timeout_ms = 500 },
       })

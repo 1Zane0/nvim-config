@@ -1,0 +1,54 @@
+# Copy this file to <ProjectRoot>/.clangd (same folder as your .uproject),
+# after generating compile_commands.json.
+#
+# --- How to generate compile_commands.json for a real project ---
+#
+# 1. You need a source-build or Installed Build of UnrealBuildTool available
+#    (your current ~/~UnrealEngine looks like an on-demand/Zen streamed install —
+#    UnrealBuildTool isn't materialized locally yet. Launch the Editor / Epic Games
+#    Launcher once, or install a source build, so UBT exists under Engine/Binaries).
+#
+# 2. From the engine root, once UBT is available:
+#      ./Engine/Build/BatchFiles/Linux/Build.sh -Mode=GenerateClangDatabase \
+#        -Project="/absolute/path/to/YourProject.uproject" \
+#        -Game YourProjectEditor Linux Development
+#
+#    (UE 5.3+ also writes compile_commands.json automatically into the project
+#    root as a side effect of a normal Development Editor build — check there first.)
+#
+# 3. Make sure compile_commands.json ends up next to your .uproject (symlink/copy
+#    it there if UBT puts it elsewhere), then drop this .clangd file beside it.
+#
+# 4. Open any .cpp/.h file in the project with nvim — clangd will pick both up
+#    automatically via root_markers.
+
+CompileFlags:
+  Add:
+    - -Wno-unknown-pragmas
+    - -Wno-unused-parameter
+    - -ferror-limit=0
+  Remove:
+    # UBT's compile_commands.json sometimes includes MSVC-only flags on cross-generated
+    # databases; strip anything clangd/clang chokes on.
+    - -fno-sanitize-recover=*
+    - --target=*-pc-windows-msvc
+
+Diagnostics:
+  Suppress:
+    # UHT-generated code and UE's macro-heavy headers (UCLASS/UPROPERTY/UFUNCTION,
+    # GENERATED_BODY) trigger a lot of noise that isn't actionable.
+    - unused-includes
+    - -Wdocumentation
+  UnusedIncludes: None
+  ClangTidy:
+    Add: []
+    Remove:
+      - '*'
+
+Index:
+  Background: Build
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true

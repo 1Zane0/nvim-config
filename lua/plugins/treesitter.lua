@@ -9,6 +9,11 @@ return {
             indent = { enable = true },
             ensure_installed = {
                 "lua",
+                "python",
+                "c",
+                "cpp",
+                "cmake",
+                "json",
             },
             auto_install = false,
         })
