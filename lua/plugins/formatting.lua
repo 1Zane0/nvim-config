@@ -11,6 +11,7 @@ return {
           python = { "ruff_format" },
           c = { "clang_format" },
           cpp = { "clang_format" },
+          rust = { "rustfmt" },
         },
         format_on_save = { timeout_ms = 500 },
       })

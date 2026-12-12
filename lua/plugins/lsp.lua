@@ -15,6 +15,8 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = { "ts_ls", "eslint", "jdtls", "omnisharp", "pyright", "ruff", "clangd", "kotlin_language_server" },
         automatic_installation = true,
+        -- rust-analyzer startet rustaceanvim (plugins/rust.lua), nie ein zweites Mal von hier
+        automatic_enable = { exclude = { "rust_analyzer" } },
       })
 
       vim.lsp.config("omnisharp", {
