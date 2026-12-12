@@ -12,8 +12,16 @@ return {
       "williamboman/mason-lspconfig.nvim",
     },
     config = function()
+      -- Java- und C#-Server laufen nur, wenn Java bzw. .NET installiert ist.
+      -- Ohne sie wuerde Mason bei jedem Start vergeblich installieren.
+      local hat_java = vim.fn.executable("java") == 1
+      local hat_dotnet = vim.fn.executable("dotnet") == 1
+      local server = { "ts_ls", "eslint", "pyright", "ruff", "clangd" }
+      if hat_java then vim.list_extend(server, { "jdtls", "kotlin_language_server" }) end
+      if hat_dotnet then table.insert(server, "omnisharp") end
+
       require("mason-lspconfig").setup({
-        ensure_installed = { "ts_ls", "eslint", "jdtls", "omnisharp", "pyright", "ruff", "clangd", "kotlin_language_server" },
+        ensure_installed = server,
         automatic_installation = true,
         -- rust-analyzer startet rustaceanvim (plugins/rust.lua), nie ein zweites Mal von hier
         automatic_enable = { exclude = { "rust_analyzer" } },
@@ -56,14 +64,7 @@ return {
         },
       })
 
-      vim.lsp.enable("ts_ls")
-      vim.lsp.enable("eslint")
-      vim.lsp.enable("jdtls")
-      vim.lsp.enable("omnisharp")
-      vim.lsp.enable("pyright")
-      vim.lsp.enable("ruff")
-      vim.lsp.enable("clangd")
-      vim.lsp.enable("kotlin_language_server")
+      vim.lsp.enable(server)
     end,
   },
   {
