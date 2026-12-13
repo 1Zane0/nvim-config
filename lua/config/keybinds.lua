@@ -2,6 +2,14 @@ vim.keymap.set("n", "<leader>cd", vim.cmd.Ex, { desc = "Open file explorer (Ex)"
 
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 
+-- Terminal: Esc verlaesst die Eingabe, q schliesst das Terminalfenster
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Terminal: zurueck in den Normalmodus" })
+vim.api.nvim_create_autocmd("TermOpen", {
+  callback = function(args)
+    vim.keymap.set("n", "q", "<cmd>bdelete!<cr>", { buffer = args.buf, desc = "Terminal schliessen" })
+  end,
+})
+
 vim.keymap.set("n", "<leader>rp", function()
   vim.cmd("write")
   vim.cmd("split | terminal python3 " .. vim.fn.shellescape(vim.fn.expand("%")))
